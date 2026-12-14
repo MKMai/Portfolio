@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manuel Kreitmair — Applied Geoinformatics</title>
+  <meta name="description" content="E-Portfolio of Manuel Kreitmair — Applied Geoinformatics, spatial modeling, cartography, and visual work." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="home-body">
+  <header class="site-header">
+    <a href="./index.html" class="site-brand">Manuel Kreitmair</a>
+    <div class="site-subtitle">Applied Geoinformatics</div>
+  </header>
+
+  <main class="constellation-stage" aria-label="Portfolio navigation constellation">
+    <canvas id="constellation-canvas" aria-hidden="true"></canvas>
+    <nav id="node-layer" class="node-layer" aria-label="Main sections"></nav>
+
+    <div class="stage-meta" aria-hidden="true">
+      <span id="coord-readout">20.0° N  ·  13.0° E</span>
+      <span>DRAG GLOBE · SELECT NODE</span>
+    </div>
+  </main>
+
+  <script src="./js/world-data.js"></script>
+  <script src="./js/globe.js"></script>
+</body>
+</html>
