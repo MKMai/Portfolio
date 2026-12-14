@@ -38,6 +38,75 @@
     </div>
 
     <section class="section-block">
+      <h2 class="section-heading">Featured Interactive Map</h2>
+      <article class="map-showcase">
+        <div class="map-toolbar">
+          <span class="map-toolbar-title">ArcGIS Online · Experience Builder</span>
+          <div class="map-toolbar-actions">
+            <button type="button" id="toggle-map-bw" class="map-action-btn" aria-pressed="false">
+              B&amp;W Mode
+            </button>
+            <a
+              href="https://experience.arcgis.com/experience/851aa65c218147b580ba82a244dd118f/page/Page?views=1856"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="map-action-btn"
+            >
+              Open Fullscreen &#8599;
+            </a>
+          </div>
+        </div>
+
+        <div class="map-frame-wrap">
+          <iframe
+            id="arcgis-map-frame"
+            class="map-frame"
+            src="https://experience.arcgis.com/experience/851aa65c218147b580ba82a244dd118f/page/Page?views=1856"
+            title="Interactive ArcGIS Online Map"
+            loading="lazy"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div class="map-project-body">
+          <div class="map-project-header">
+            <h3 class="map-project-title">Project Title — Interactive Web Map</h3>
+            <span class="map-project-year">2026 · ARCGIS ONLINE</span>
+          </div>
+
+          <div class="prose">
+            <p>
+              Add your main project description here. Explain the geographical question,
+              the study area shown in the interactive map above, and what visitors can explore
+              by toggling layers or views.
+            </p>
+          </div>
+
+          <div class="map-project-details">
+            <div class="prose">
+              <div class="map-detail-label">Methods &amp; Key Insights</div>
+              <ul>
+                <li>Data sources and preprocessing workflow (e.g. spatial layers, historical maps, or census datasets).</li>
+                <li>Analytical steps performed in ArcGIS Pro / QGIS before publishing to ArcGIS Online.</li>
+                <li>Main cartographic or spatial takeaways highlighted in the interactive views.</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="map-detail-label">Tools &amp; Data</div>
+              <div class="tag-list">
+                <span class="tag">ArcGIS Online</span>
+                <span class="tag">Experience Builder</span>
+                <span class="tag">Web GIS</span>
+                <span class="tag">Cartography</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section-block">
       <h2 class="section-heading">Selected Projects</h2>
       <div class="card-grid">
         <article class="card">
@@ -98,5 +167,18 @@
     <span>Manuel Kreitmair</span>
     <span>Applied Geoinformatics</span>
   </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('toggle-map-bw');
+      const frame = document.getElementById('arcgis-map-frame');
+      if (!btn || !frame) return;
+      btn.addEventListener('click', function () {
+        const isBw = frame.classList.toggle('is-grayscale');
+        btn.setAttribute('aria-pressed', String(isBw));
+        btn.textContent = isBw ? 'Color Mode' : 'B&W Mode';
+      });
+    })();
+  </script>
 </body>
 </html>

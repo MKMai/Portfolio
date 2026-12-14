@@ -40,14 +40,19 @@
   const NODES = [
     {
       id: 'master-thesis',
-      label: 'Master-Thesis',
+      label: 'Master Thesis',
       href: './master-thesis.html',
       angleDeg: -90,
       pos: 'top',
       phaseX: 0.4,
       phaseY: 1.7,
       freqX: 0.55,
-      freqY: 0.43
+      freqY: 0.43,
+      preview: {
+        kicker: '01 / Research',
+        desc: 'M.Sc. Applied Geoinformatics thesis — abstract, spatial modeling methodology, and key findings.',
+        tags: ['M.Sc.', 'QGIS', 'Python', 'GAMA']
+      }
     },
     {
       id: 'drawings',
@@ -58,18 +63,29 @@
       phaseX: 2.1,
       phaseY: 0.6,
       freqX: 0.48,
-      freqY: 0.61
+      freqY: 0.61,
+      preview: {
+        kicker: '02 / Visual Work',
+        desc: 'Monochrome sketches, ink illustrations, and topographic visual studies.',
+        thumb: './Portfolio_Sketch.jpeg',
+        tags: ['Sketches', 'Ink', 'Archive']
+      }
     },
     {
       id: 'work',
-      label: 'Work',
+      label: 'Work History',
       href: './work.html',
       angleDeg: 30,
       pos: 'bottom-right',
       phaseX: 3.9,
       phaseY: 2.8,
       freqX: 0.52,
-      freqY: 0.46
+      freqY: 0.46,
+      preview: {
+        kicker: '03 / Experience',
+        desc: 'Professional timeline covering GIS assistance, internships, and applied geospatial projects.',
+        tags: ['GIS', 'Timeline', 'Applied Work']
+      }
     },
     {
       id: 'bachelor-thesis',
@@ -80,31 +96,122 @@
       phaseX: 5.1,
       phaseY: 4.0,
       freqX: 0.44,
-      freqY: 0.57
+      freqY: 0.57,
+      preview: {
+        kicker: '04 / Research',
+        desc: 'Undergraduate thesis overview, spatial analysis methods, and cartographic outcomes.',
+        tags: ['B.Sc.', 'GIS', 'Spatial Analysis']
+      }
     },
     {
       id: 'info',
-      label: 'Info',
+      label: 'Personal Info',
       href: './info.html',
       angleDeg: 150,
       pos: 'bottom-left',
       phaseX: 1.3,
       phaseY: 5.2,
       freqX: 0.59,
-      freqY: 0.41
+      freqY: 0.41,
+      preview: {
+        kicker: '05 / Profile',
+        desc: 'About Manuel Kreitmair, technical toolkit in Applied Geoinformatics, and contact links.',
+        tags: ['Bio', 'Skills', 'Contact']
+      }
     },
     {
       id: 'uni-projects',
-      label: 'Uni. Projects',
+      label: 'Projects',
       href: './uni-projects.html',
       angleDeg: -150,
       pos: 'top-left',
       phaseX: 4.5,
       phaseY: 1.1,
       freqX: 0.47,
-      freqY: 0.53
+      freqY: 0.53,
+      preview: {
+        kicker: '06 / Coursework',
+        desc: 'Selected university projects in agent-based simulation, remote sensing, and web mapping.',
+        tags: ['Simulation', 'Sentinel-2', 'PostGIS']
+      }
     }
   ];
+
+  // Create shared rounded B&W hover preview popup
+  const previewCard = document.createElement('aside');
+  previewCard.className = 'node-preview';
+  previewCard.setAttribute('aria-hidden', 'true');
+  nodeLayer.parentElement.appendChild(previewCard);
+
+  function positionPreviewCard(index) {
+    const pos = frozenPositions[index];
+    if (!pos) return;
+    const node = NODES[index];
+    const pad = 16;
+    const gap = 28;
+    const cardW = previewCard.offsetWidth || 270;
+    const cardH = previewCard.offsetHeight || 150;
+
+    let left = pos.x + gap;
+    let top = pos.y - cardH / 2;
+
+    if (node.pos === 'top-left' || node.pos === 'bottom-left') {
+      left = pos.x - cardW - gap;
+    } else if (node.pos === 'top-right' || node.pos === 'bottom-right') {
+      left = pos.x + gap;
+    } else if (node.pos === 'top') {
+      left = pos.x + gap + 8;
+      top = pos.y - 12;
+    } else if (node.pos === 'bottom') {
+      left = pos.x + gap + 8;
+      top = pos.y - cardH + 16;
+    }
+
+    // Flip horizontally if overflowing right or left edge
+    if (left + cardW > width - pad) {
+      left = pos.x - cardW - gap;
+    }
+    if (left < pad) {
+      left = Math.min(width - cardW - pad, pos.x + gap);
+    }
+
+    // Clamp cleanly inside viewport bounds
+    left = Math.max(pad, Math.min(width - cardW - pad, left));
+    top = Math.max(pad, Math.min(height - cardH - pad, top));
+
+    previewCard.style.left = Math.round(left) + 'px';
+    previewCard.style.top = Math.round(top) + 'px';
+  }
+
+  function showPreview(index) {
+    const node = NODES[index];
+    const p = node.preview;
+    const thumbHtml = p.thumb
+      ? '<img class="node-preview-thumb" src="' + p.thumb + '" alt="" />'
+      : '';
+    const tagsHtml = (p.tags || [])
+      .map((t) => '<span class="node-preview-tag">' + t + '</span>')
+      .join('');
+
+    previewCard.innerHTML =
+      '<div class="node-preview-header">' +
+        '<span class="node-preview-kicker">' + p.kicker + '</span>' +
+        '<span class="node-preview-arrow">&#8599;</span>' +
+      '</div>' +
+      '<div class="node-preview-title">' + node.label + '</div>' +
+      thumbHtml +
+      '<p class="node-preview-desc">' + p.desc + '</p>' +
+      '<div class="node-preview-tags">' + tagsHtml + '</div>';
+
+    positionPreviewCard(index);
+    previewCard.classList.add('is-visible');
+    previewCard.setAttribute('aria-hidden', 'false');
+  }
+
+  function hidePreview() {
+    previewCard.classList.remove('is-visible');
+    previewCard.setAttribute('aria-hidden', 'true');
+  }
 
   // Build accessible DOM links for each node
   const nodeElements = NODES.map((node, index) => {
@@ -117,13 +224,25 @@
       '<span class="node-ring"><span class="node-dot"></span></span>' +
       '<span class="node-label">' + node.label + '</span>';
 
-    a.addEventListener('mouseenter', () => { hoveredNodeIndex = index; });
-    a.addEventListener('mouseleave', () => {
-      if (hoveredNodeIndex === index) hoveredNodeIndex = -1;
+    a.addEventListener('mouseenter', () => {
+      hoveredNodeIndex = index;
+      showPreview(index);
     });
-    a.addEventListener('focus', () => { hoveredNodeIndex = index; });
+    a.addEventListener('mouseleave', () => {
+      if (hoveredNodeIndex === index) {
+        hoveredNodeIndex = -1;
+        hidePreview();
+      }
+    });
+    a.addEventListener('focus', () => {
+      hoveredNodeIndex = index;
+      showPreview(index);
+    });
     a.addEventListener('blur', () => {
-      if (hoveredNodeIndex === index) hoveredNodeIndex = -1;
+      if (hoveredNodeIndex === index) {
+        hoveredNodeIndex = -1;
+        hidePreview();
+      }
     });
 
     nodeLayer.appendChild(a);
@@ -473,8 +592,31 @@
   }
 
   function drawConnections(positions) {
-    // 1. Subtle radial tethers from each node to the globe edge (echoing the sketch)
-    for (let i = 0; i < positions.length; i++) {
+    const n = positions.length;
+
+    // 1. Dotted lines connecting all non-adjacent node pairs (complete graph chords)
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.setLineDash([2, 6]);
+    for (let i = 0; i < n; i++) {
+      for (let j = i + 2; j < n; j++) {
+        if (i === 0 && j === n - 1) continue; // adjacent wrap-around pair (solid)
+        const p1 = positions[i];
+        const p2 = positions[j];
+        const isHighlighted = hoveredNodeIndex === i || hoveredNodeIndex === j;
+
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.lineWidth = isHighlighted ? 1.3 : 0.95;
+        ctx.strokeStyle = isHighlighted ? 'rgba(10, 10, 10, 0.55)' : 'rgba(10, 10, 10, 0.22)';
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+
+    // 2. Direct radial lines from each node to the globe edge
+    for (let i = 0; i < n; i++) {
       const p = positions[i];
       const dx = p.x - centerX;
       const dy = p.y - centerY;
@@ -487,7 +629,6 @@
 
       const isActive = hoveredNodeIndex === i;
 
-      // Direct radial line from node to globe center (clipped by the globe)
       ctx.beginPath();
       ctx.moveTo(rimX, rimY);
       ctx.lineTo(p.x, p.y);
@@ -496,9 +637,9 @@
       ctx.stroke();
     }
 
-    // 2. Outer hexagonal ring edges connecting adjacent nodes
-    for (let i = 0; i < positions.length; i++) {
-      const next = (i + 1) % positions.length;
+    // 3. Outer hexagonal ring edges connecting adjacent nodes
+    for (let i = 0; i < n; i++) {
+      const next = (i + 1) % n;
       const p1 = positions[i];
       const p2 = positions[next];
       const isHighlighted = hoveredNodeIndex === i || hoveredNodeIndex === next;
