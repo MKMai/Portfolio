@@ -668,8 +668,17 @@
       Math.abs(lonDeg).toFixed(1) + '° ' + ew;
   }
 
-  // Pointer drag-to-spin on canvas
+  function isOverGlobe(x, y) {
+    return Math.hypot(x - centerX, y - centerY) <= globeRadius;
+  }
+
+  // Pointer drag-to-spin only when pointer is on top of the globe
   canvas.addEventListener('pointerdown', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    if (!isOverGlobe(x, y)) return;
+
     isDragging = true;
     lastPointerX = e.clientX;
     lastPointerY = e.clientY;
@@ -682,6 +691,8 @@
     pointerX = e.clientX - rect.left;
     pointerY = e.clientY - rect.top;
     pointerActive = true;
+
+    canvas.classList.toggle('is-over-globe', isOverGlobe(pointerX, pointerY));
 
     if (!isDragging) return;
     const dx = e.clientX - lastPointerX;
@@ -703,6 +714,7 @@
 
   canvas.addEventListener('pointerleave', () => {
     pointerActive = false;
+    canvas.classList.remove('is-over-globe');
   });
 
   // Main animation loop

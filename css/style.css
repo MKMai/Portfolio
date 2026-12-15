@@ -37,6 +37,7 @@ body {
   background-color: var(--bg);
   background-image: radial-gradient(rgba(10, 10, 10, 0.17) 1px, transparent 1px);
   background-size: 22px 22px;
+  background-attachment: fixed;
   color: var(--fg);
   font-family: var(--font-sans);
   line-height: 1.6;
@@ -114,6 +115,10 @@ a {
   display: block;
   width: 100%;
   height: 100%;
+  cursor: default;
+}
+
+#constellation-canvas.is-over-globe {
   cursor: grab;
 }
 
