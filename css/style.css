@@ -534,21 +534,65 @@ a {
   color: var(--fg-muted);
 }
 
-/* Gallery Grid (Drawings) */
+/* Gallery Grid & Controls (Drawings) */
+.gallery-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.gallery-header .section-heading {
+  margin-bottom: 0;
+  flex: 1;
+}
+
+.view-toggle {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.view-toggle-btn {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.3rem 0.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.view-toggle-btn[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--bg);
+}
+
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 1.5rem;
 }
 
+.gallery-grid.is-large {
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+}
+
 .gallery-item {
   border: 1px solid var(--border-light);
   background: var(--bg);
-  transition: border-color var(--transition);
+  cursor: zoom-in;
+  transition: border-color var(--transition), transform var(--transition);
 }
 
 .gallery-item:hover {
   border-color: var(--fg);
+  transform: translateY(-2px);
 }
 
 .gallery-frame {
@@ -564,6 +608,12 @@ a {
   overflow: hidden;
 }
 
+.gallery-grid.is-large .gallery-frame {
+  aspect-ratio: auto;
+  max-height: 78vh;
+  padding: 1.25rem;
+}
+
 .gallery-frame img {
   width: 100%;
   height: 100%;
@@ -572,8 +622,20 @@ a {
   transition: transform 350ms ease, filter 350ms ease;
 }
 
+.gallery-grid.is-large .gallery-frame img {
+  width: auto;
+  max-width: 100%;
+  max-height: calc(78vh - 2.5rem);
+  height: auto;
+  object-fit: contain;
+}
+
 .gallery-item:hover .gallery-frame img {
   transform: scale(1.03);
+}
+
+.gallery-grid.is-large .gallery-item:hover .gallery-frame img {
+  transform: none;
 }
 
 .gallery-caption {
@@ -593,6 +655,135 @@ a {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--fg-subtle);
+}
+
+/* Lightbox Modal (Drawings Bigger View) */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  background: rgba(10, 10, 10, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox-dialog {
+  width: min(1040px, 100%);
+  max-height: 92vh;
+  background: var(--bg);
+  border: 1.5px solid var(--fg);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  transform: scale(0.97);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lightbox.is-open .lightbox-dialog {
+  transform: scale(1);
+}
+
+.lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.15rem;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--surface);
+}
+
+.lightbox-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.lightbox-counter {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--fg-subtle);
+}
+
+.lightbox-title {
+  font-size: 0.98rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lightbox-year {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--fg-subtle);
+}
+
+.lightbox-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.lightbox-btn {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.32rem 0.68rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.lightbox-btn:hover,
+.lightbox-btn[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.lightbox-stage {
+  position: relative;
+  flex: 1;
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 2.5vw, 1.75rem);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.lightbox-img {
+  max-width: 100%;
+  max-height: calc(92vh - 120px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: grayscale(100%);
+  transition: filter 220ms ease;
+}
+
+.lightbox-img.is-original {
+  filter: none;
 }
 
 /* Timeline (Work) */
